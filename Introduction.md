@@ -55,10 +55,12 @@ for snapshot. The original location contains the point-in-time data of the Guest
 that is, snapshot, and the changed data reside on the snapshot storage. While snapshotting,
 QEMU Guest Agent[[6](#6)] ensure you have a consistent disk state. The two main guest
 agent features of interest to live snapshots are:
+
   * File system freeze (fsfreeze/fsthaw): This puts the guest file systems into a consistent state,
     avoiding the need for fsck next time they are mounted.
   * Guest application notification: This allows guest applications to register and
     be notified prior to a snapshot, in order for them to allow flushing their data to disk.
+    
 Communication with the QEMU guest agent is performed via a virtio serial channel.
 Commands are sent over the channel encoded as QMP commands, and replies are encoded as QMP replies.
 There are future plans to implement a passthrough mechanism for agent commands issued
