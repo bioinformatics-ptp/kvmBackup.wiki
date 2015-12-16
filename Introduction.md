@@ -48,6 +48,32 @@ from snapshot [[3](#3)]
 Snapshot in KVM
 ---------------
 
+Snapshots in QEMU[[4](#4)] are images that refer to an original image using
+Redirect-on-Write[[5](#5)] to avoid changing the original image. The main advantage
+is that new writes to the original volume are redirected to another location set aside
+for snapshot. The original location contains the point-in-time data of the Guest,
+that is, snapshot, and the changed data reside on the snapshot storage. While snapshotting,
+QEMU Guest Agent[[6](#6)] ensure you have a consistent disk state. The two main guest
+agent features of interest to live snapshots are:
+  * File system freeze (fsfreeze/fsthaw): This puts the guest file systems into a consistent state,
+    avoiding the need for fsck next time they are mounted.
+  * Guest application notification: This allows guest applications to register and
+    be notified prior to a snapshot, in order for them to allow flushing their data to disk.
+Communication with the QEMU guest agent is performed via a virtio serial channel.
+Commands are sent over the channel encoded as QMP commands, and replies are encoded as QMP replies.
+There are future plans to implement a passthrough mechanism for agent commands issued
+via QMP, allowing these commands to be accessible via the QMP monitor instead of
+an external agent socket on the host. Note that guest agent collaboration is also
+needed for snapshots using other methods, such as snapshots performed on btrfs, LVM,
+enterprise storage, etc [[7](#7)]. Once snapshot is completed, a backup could be
+done by copying the original image in another location. Once backup is completed,
+the data from the snapshot storage must be reconciled back into the original volume,
+before removing snapshot. This operation is done by `blockcommit`, which reduces
+the length of a backing image chain, by committing changes at the top of the chain
+(snapshot or delta files) into backing images [[8](#8)]. Those operation are done
+in different steps using `virsh` and are necessary to get a functional image. Moreover,
+to recreate the entire domain, it's betted to dump the XML configuration file, in order
+to recreate easily the archived domain.
 
 
 ## Rerences
@@ -55,3 +81,8 @@ Snapshot in KVM
 <a name="1"></a>[1]: https://en.wikipedia.org/wiki/Snapshot_(computer_storage)     
 <a name="2"></a>[2]: http://www.veritas.com/community/blogs/storage-foundation-point-time-copy-or-snapshot           
 <a name="3"></a>[3]: http://www.ibm.com/developerworks/tivoli/library/t-snaptsm1/index.html         
+<a name="4"></a>[4]: http://wiki.qemu.org/Documentation/CreateSnapshot        
+<a name="5"></a>[5]: http://www.ibm.com/developerworks/tivoli/library/t-snaptsm1/index.html      
+<a name="6"></a>[6]: http://wiki.libvirt.org/page/Qemu_guest_agent      
+<a name="7"></a>[7]: http://wiki.qemu.org/Features/Snapshots#Guest_Agent     
+<a name="8"></a>[8]: http://linux.die.net/man/1/virsh     
