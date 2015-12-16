@@ -45,8 +45,13 @@ downtime, frequent backups (for example, hourly) to reduce recovery time, effici
 backup of large volumes of data, reduced exposure to data loss, and instant recovery
 from snapshot [[3](#3)]
 
+Snapshot in KVM
+---------------
+
+
+
 ## Rerences
 
-<a name="1"></a>[1]: https://en.wikipedia.org/wiki/Snapshot_(computer_storage)
-<a name="2"></a>[2]: http://www.veritas.com/community/blogs/storage-foundation-point-time-copy-or-snapshot
-<a name="3"></a>[3]: http://www.ibm.com/developerworks/tivoli/library/t-snaptsm1/index.html
+<a name="1"></a>[1]: https://en.wikipedia.org/wiki/Snapshot_(computer_storage)     
+<a name="2"></a>[2]: http://www.veritas.com/community/blogs/storage-foundation-point-time-copy-or-snapshot           
+<a name="3"></a>[3]: http://www.ibm.com/developerworks/tivoli/library/t-snaptsm1/index.html         
