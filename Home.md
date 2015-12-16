@@ -1,0 +1,14 @@
+kvmBackup wiki
+==============
+a software for snapshotting KVM images and backing them up
+******
+
+Welcome to the kvmBackup wiki! This software tryies to atomatize all the steps in order to do a snapshot of KVM images and backup up domain and data with rotation. 
+
+## Licensing
+
+The kvmBackup project are available under GPL version 3 license. Please consult the [LICENSE.txt](https://github.com/bioinformatics-ptp/kvmBackup/blob/master/README.md) file for more information. 
+
+## Contents
+
+1. Introduction
