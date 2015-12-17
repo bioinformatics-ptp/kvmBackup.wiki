@@ -92,8 +92,7 @@ Create a Snapshot manually
 --------------------------
 
 This procedure is inspired from [official libvirt documentation][libvirt-blockcommit],
-and a guide found [here](http://kashyapc.com/2011/10/04/snapshotting-with-libvirt-for-qcow2-images/)
-and [here](https://www.gonzalomarcote.com/2014/kvm-live-backups-with-qcow2/). First of all,
+and a guide found [here][snapshotting-kashyapc] and [here][gonzalo-backup]. First of all,
 make a dump of xml configuration file (`DockerNode2` is the domain name of these examples):
 
 ```bash
@@ -172,8 +171,31 @@ $ rm /var/lib/libvirt/images/sn1.img
 Those are steps needed in order to do a KVM snapshot. In the next chapter we will
 automate those operation by running kvmBackup.py
 
+References
+----------
+
+* [Wiki qcow][qcow_wiki]
+* [Managing guests with virsh][virsh_commands]
+* [Enhancing virtualization with the QEMU Guest Agent and Spice Agent][redhat-guest-agent]
+* [QEMU Guest Agent][gonzalo-guest-agent]
+* [Efficient live disk backup with active blockcommit][libvirt-blockcommit]
+* [Snapshotting with libvirt for qcow2 images][snapshotting-kashyapc]
+* [libvirt blockcommit: shorten disk image chain by live merging the current active disk content][blockcommit-kashyapc]
+* [KVM - Live backups with qcow2][gonzalo-backup]
+* [QEMU 1.2 Guest Agent][qemu-guest-agent]
+* [Live snapshots with Virtual Machine Manager Snapshots][VMmanager-snapshot]
+
+<!---
+References (not visualized with markdown)
+-->
+
 [qcow_wiki]: https://en.wikipedia.org/wiki/Qcow
 [virsh_commands]: https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html
 [redhat-guest-agent]: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-QEMU_Guest_Agent.html
 [gonzalo-guest-agent]: https://www.gonzalomarcote.com/2014/qemu-guest-agent/
 [libvirt-blockcommit]: http://wiki.libvirt.org/page/Live-disk-backup-with-active-blockcommit
+[snapshotting-kashyapc]: http://kashyapc.com/2011/10/04/snapshotting-with-libvirt-for-qcow2-images/
+[blockcommit-kashyapc]: http://kashyapc.com/2014/10/07/libvirt-blockcommit-shorten-disk-image-chain-by-live-merging-the-current-active-disk-content/
+[gonzalo-backup]: https://www.gonzalomarcote.com/2014/kvm-live-backups-with-qcow2/
+[qemu-guest-agent]: http://wiki.qemu.org/Features/Snapshots#Guest_Agent
+[VMmanager-snapshot]:http://www.admin-magazine.com/Archive/2014/20/Live-snapshots-with-Virtual-Machine-Manager
