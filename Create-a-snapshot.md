@@ -8,7 +8,7 @@ Check for requirements
 ### Check the type of disk image
 
 Before attempting a snapshot, ensure that the disks you want to backup up are in
-[qcow2](https://en.wikipedia.org/wiki/Qcow) format. You can check this by dumping
+[qcow2][qcow_wiki] format. You can check this by dumping
 the domain configuration file with:
 
 ```bash
@@ -21,10 +21,9 @@ You can retrieve the list of all defined domains (activer of not) with:
 $ virsh list --all
 ```
 
-[Here](https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html)
-you can retrieve a list of the most used `virsh` commands. By inspecting the XML
-domain configuration file, you have to search `type='qcow2'` in the `disk` block
-under the `devices` tag:
+[Here][virsh_commands] you can retrieve a list of the most used `virsh` commands.
+By inspecting the XML domain configuration file, you have to search `type='qcow2'`
+in the `disk` block under the `devices` tag:
 
 ```xml
   <devices>
@@ -39,6 +38,7 @@ under the `devices` tag:
 ```
 
 ### Install and configure qemu agent inside Guest
+<a name="qemu-guest-agent"></a>
 
 You need to install `qemu-guest-agent` in order to ensure you have a consistent disk
 state during snapshot. You can install it via package manager:
@@ -85,5 +85,95 @@ on Guest. Then test channel on Host, by using
 $ virsh qemu-agent-command <domain_name> '{"execute":"guest-info"}' | python -mjson.tool
 ```
 
-You can found more information in installing `qemu-guest-agent` [here](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-QEMU_Guest_Agent.html)
-and [here](https://www.gonzalomarcote.com/2014/qemu-guest-agent/)
+You can found more information in installing `qemu-guest-agent` [here][redhat-guest-agent]
+and [here][gonzalo-guest-agent]
+
+Create a Snapshot manually
+--------------------------
+
+This procedure is inspired from [official libvirt documentation][libvirt-blockcommit],
+and a guide found [here](http://kashyapc.com/2011/10/04/snapshotting-with-libvirt-for-qcow2-images/)
+and [here](https://www.gonzalomarcote.com/2014/kvm-live-backups-with-qcow2/). First of all,
+make a dump of xml configuration file (DockerNode2 is the domain name of these examples):
+
+```bash
+$ virsh dumpxml DockerNode2 > ~/DockerNode2.xml
+```
+
+Then explore virtual hard disk which we want to backup with:
+
+```bash
+$ virsh domblklist DockerNode2
+Target     Source
+------------------------------------------------
+hda        /var/lib/libvirt/images/829cd357-8ae7-4d0d-9a3b-308fbcbc8e7b-0.img
+hdc        /var/lib/kimchi/isos/CentOS-7.0-1406-x86_64-Minimal.iso
+```
+
+In the previous example, the disk we want to backup is hda. First of all, we have
+to create a disk snapshot in order to backup a running image:
+
+```bash
+$ virsh snapshot-create-as --domain DockerNode2 sn1 --diskspec hda,file=/var/lib/libvirt/images/sn1.img --disk-only --atomic --quiesce
+```
+
+the `--quiesce` parameter ensure a consistent state, but it need that [QEMU guest agent](#qemu-guest-agent)
+is installed on Guest. Then, if you redo a `domblklist` command, you would see that
+the hda images now is changed to the user defined file:
+
+```bash
+$ virsh domblklist DockerNode2
+Target     Source
+------------------------------------------------
+hda        /var/lib/libvirt/images/sn1.img
+hdc        /var/lib/kimchi/isos/CentOS-7.0-1406-x86_64-Minimal.iso
+```
+
+You can inspect snapshot by using:
+
+```bash
+$ virsh snapshot-list DockerNode2
+Nome                 Creation Time             Stato
+------------------------------------------------------------
+sn1                  2015-12-17 13:55:25 +0100 disk-snapshot
+```
+All new data will be placed in hda snapshot, thus we can backup the original image
+by copying it in another location
+
+```bash
+$ cp -a /var/lib/libvirt/images/829cd357-8ae7-4d0d-9a3b-308fbcbc8e7b-0.img .
+```
+
+Once backup is finished, perform active blockcommit by live merging contents of sn1
+into base image (this will write on disk all changes made during backup):
+
+```bash
+$ virsh  blockcommit DockerNode2 hda --active --verbose --pivot
+Block Commit: [100 %]
+Successfully pivoted
+```
+Ensure that hda image points to the original file with domblklist:
+
+```bash
+$ virsh domblklist DockerNode2
+Target     Source
+------------------------------------------------
+hda        /var/lib/libvirt/images/829cd357-8ae7-4d0d-9a3b-308fbcbc8e7b-0.img
+hdc        /var/lib/kimchi/isos/CentOS-7.0-1406-x86_64-Minimal.iso
+```
+Now we can delete snapshot metadata: snapshot image might be manually removed in
+older qemu package versions:
+
+```bash
+$ virsh snapshot-delete DockerNode2 --snapshotname sn1 --children --metadata
+$ rm /var/lib/libvirt/images/sn1.img
+```
+
+Those are steps needed in order to do a KVM snapshot. In the next chapter we will
+automate those operation by running kvmBackup.py
+
+[qcow_wiki]: https://en.wikipedia.org/wiki/Qcow
+[virsh_commands]: https://www.centos.org/docs/5/html/5.2/Virtualization/chap-Virtualization-Managing_guests_with_virsh.html
+[redhat-guest-agent]: https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/chap-QEMU_Guest_Agent.html
+[gonzalo-guest-agent]: https://www.gonzalomarcote.com/2014/qemu-guest-agent/
+[libvirt-blockcommit]: http://wiki.libvirt.org/page/Live-disk-backup-with-active-blockcommit
