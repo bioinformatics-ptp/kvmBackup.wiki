@@ -25,4 +25,5 @@ The kvmBackup project are available under GPL version 3 license. Please consult 
   - [Running kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#running-kvmBackup)
 
 
-  <!--- 4. [Live migration](https://github.com/bioinformatics-ptp/kvmBackup/wiki/live-migration) -->
+
+<!--- 4. [Live migration](https://github.com/bioinformatics-ptp/kvmBackup/wiki/live-migration) -->
