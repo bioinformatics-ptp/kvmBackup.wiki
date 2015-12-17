@@ -37,8 +37,8 @@ in the `disk` block under the `devices` tag:
   </devices>
 ```
 
-### Install and configure qemu agent inside Guest
 <a name="qemu-guest-agent"></a>
+### Install and configure qemu agent inside Guest
 
 You need to install `qemu-guest-agent` in order to ensure you have a consistent disk
 state during snapshot. You can install it via package manager:
@@ -94,7 +94,7 @@ Create a Snapshot manually
 This procedure is inspired from [official libvirt documentation][libvirt-blockcommit],
 and a guide found [here](http://kashyapc.com/2011/10/04/snapshotting-with-libvirt-for-qcow2-images/)
 and [here](https://www.gonzalomarcote.com/2014/kvm-live-backups-with-qcow2/). First of all,
-make a dump of xml configuration file (DockerNode2 is the domain name of these examples):
+make a dump of xml configuration file (`DockerNode2` is the domain name of these examples):
 
 ```bash
 $ virsh dumpxml DockerNode2 > ~/DockerNode2.xml
@@ -110,7 +110,7 @@ hda        /var/lib/libvirt/images/829cd357-8ae7-4d0d-9a3b-308fbcbc8e7b-0.img
 hdc        /var/lib/kimchi/isos/CentOS-7.0-1406-x86_64-Minimal.iso
 ```
 
-In the previous example, the disk we want to backup is hda. First of all, we have
+In the previous example, the disk we want to backup is `hda`. First of all, we have
 to create a disk snapshot in order to backup a running image:
 
 ```bash
@@ -119,7 +119,7 @@ $ virsh snapshot-create-as --domain DockerNode2 sn1 --diskspec hda,file=/var/lib
 
 the `--quiesce` parameter ensure a consistent state, but it need that [QEMU guest agent](#qemu-guest-agent)
 is installed on Guest. Then, if you redo a `domblklist` command, you would see that
-the hda images now is changed to the user defined file:
+the hda image now is pointing to the user defined file:
 
 ```bash
 $ virsh domblklist DockerNode2
