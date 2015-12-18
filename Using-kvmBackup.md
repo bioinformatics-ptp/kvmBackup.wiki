@@ -1,8 +1,8 @@
 Using kvmBackup
 ===============
 
-Install
--------
+Install kvmBackup
+-----------------
 
 In order to work correctly, `kvmBackup` need that the following requirements are
 satisfied:
@@ -35,8 +35,8 @@ optional arguments:
   --force               Force backup (with rotation)
 ```
 
-Configure
----------
+Configure kvmBackup
+-------------------
 
 kvmBackup read a yaml file in order to know which Guest need backup. The file is
 structured in the following way (values between `<>` need to be configured by the
