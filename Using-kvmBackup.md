@@ -141,6 +141,7 @@ References
 * [YAML implementations for Python][pyyaml]
 * [Python API bindings][libvirt-python]
 * [Scripting KVM with Python, Part 1: libvirt][libvirt-python-ibm]
+* [Scripting Libvirt with Python][libvirt-python-script]
 
 <!---
 References (not visualized with markdown)
@@ -154,3 +155,4 @@ References (not visualized with markdown)
 [pyyaml]: http://pyyaml.org/
 [libvirt-python]: https://libvirt.org/python.html
 [libvirt-python-ibm]: http://www.ibm.com/developerworks/library/os-python-kvm-scripting1/
+[libvirt-python-script]: https://fredhsu.wordpress.com/2013/10/02/scripting-libvirt-with-python/
