@@ -13,6 +13,8 @@ Index
   - [Install](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#install)
   - [Configure](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#configure)
   - [Running kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#running-kvmBackup)
+5. [Restoring a backup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup)
+
 
 
 <!--- 4. [Live migration](https://github.com/bioinformatics-ptp/kvmBackup/wiki/live-migration) -->

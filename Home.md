@@ -23,6 +23,7 @@ The kvmBackup project are available under GPL version 3 license. Please consult 
   - [Install](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#install)
   - [Configure](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#configure)
   - [Running kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#running-kvmBackup)
+5. [Restoring a backup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup)
 
 
 
