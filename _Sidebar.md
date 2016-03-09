@@ -14,7 +14,8 @@ Index
   - [Configure kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#configure-kvmbackup)
   - [Running kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#running-kvmbackup)
 5. [Restoring a backup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup)
-
-
+  - [Destroying a domain](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup#destroying-a-domain)
+  - [Define a domain from backup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup#define-a-domain-from-backup)
+  - [Start a domain](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup#start-a-domain)
 
 <!--- 4. [Live migration](https://github.com/bioinformatics-ptp/kvmBackup/wiki/live-migration) -->

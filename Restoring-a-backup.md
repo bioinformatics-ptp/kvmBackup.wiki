@@ -2,6 +2,9 @@
 Restoring a backup
 ==================
 
+Destroying a domain
+-------------------
+
 Here we describe the steps needed to recover a machine from a previous backup. We
 suppose that KVM settings are compatible with Guest domain definition. Shutdown the
 virtual domain name, if still exists in our KVM environment (all those commands
@@ -37,7 +40,10 @@ however will remain on the disk.
  10    DockerNode1                    in esecuzione
 ```
 
-Next get the domain backup. If you have used `kvmBackup`, it will be placed in the
+Define a domain from backup
+---------------------------
+
+Get the domain backup. If you have used `kvmBackup`, it will be placed in the
 `backupdir` key under the same hostname in `kvmBackup` config file, under a directory
 with the same name of domain name. Copy the backup version you need in your home directory,
 for example:
@@ -100,6 +106,38 @@ Dominio DockerNode2 definito da 2015-12-13/DockerNode2-inactive.xml
  -     DockerNode2                    terminato
 ```
 
+### Optional: fix guest agent channel:
+
+If you move a virtual machine from one server to another, you may need to delete
+the `qemu_guest_agent` channel inside the device section. Edit the `virsh` domain
+and delete a channel line like this:
+
+```xml
+    <channel type='unix'>
+      <source mode='bind' path='/var/lib/libvirt/qemu/channel/target/DockerNode2.org.qemu.guest_agent.0'/>
+      <target type='virtio' name='org.qemu.guest_agent.0'/>
+      <address type='virtio-serial' controller='0' bus='0' port='1'/>
+    </channel>
+```
+
+Then, you have to put the `qemu_guest_agent` channel, like you have done for the first
+[time](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Create-a-snapshot#install-and-configure-qemu-agent-inside-guest) :
+
+
+```xml
+  <devices>
+    ...
+    <channel type="unix">
+      <source mode="bind"/>
+      <target type="virtio" name="org.qemu.guest_agent.0"/>
+    </channel>
+    ...
+  </devices>
+```
+
+Start a domain
+--------------
+
 Now you can start the domain:
 
 ```bash
@@ -112,3 +150,13 @@ Dominio DockerNode2 avviato
  10    DockerNode1                    in esecuzione
  18    DockerNode2                    in esecuzione
 ```
+
+If you see an error like this:
+
+```
+errore: Impossibile avviare il dominio DockerNode2
+errore: internal error: il processo è uscito durante il collegamento con il monitor: 2016-03-09T13:10:28.750285Z qemu-kvm: -chardev socket,id=charchannel0,path=/var/lib/libvirt/qemu/channel/target/domain-DockerNode2/org.qemu.guest_agent.0,server,nowait: Failed to bind socket: No such file or directory
+2016-03-09T13:10:28.750380Z qemu-kvm: -chardev socket,id=charchannel0,path=/var/lib/libvirt/qemu/channel/target/domain-DockerNode2/org.qemu.guest_agent.0,server,nowait: chardev: opening backend "socket" failed
+```
+
+you need to remove the `qemu_guest_agent` channel as described above
