@@ -90,9 +90,12 @@ cloud1 :
 ```
 
 At this moment, since the only rule for doing or not a backup is the day of week,
-it is better to run `kvmBackup` once a day. You can configure a `cron` job, or edit
-the `/etc/crontab` of the Host as follows. Remember to run `kvmBackup.py` as a privileged
-user:
+it is better to run `kvmBackup` once a day.
+
+### Setting a cron job
+
+You can configure a `cron` job, or edit the `/etc/crontab` of the Host as follows.
+Remember to run `kvmBackup.py` as a privileged user:
 
 ```
 SHELL=/bin/bash
@@ -110,6 +113,29 @@ MAILTO=root
 # |  |  |  |  |
 # *  *  *  *  * user-name  command to be executed
   0  2  *  *  * root /mnt/cloud/Utilities/kvmBackup/kvmBackup.py --config /mnt/cloud/Utilities/kvmBackup/config.yml >> /var/log/kvmBackup 2>&1
+```
+
+### Setting logrotation
+
+If you write your log in a file, using a cron job for instance, you can do a log rotation
+by editing a file, for example `/etc/logrotate.d/kvmBackup`:
+
+```
+/var/log/kvmBackup {
+  rotate 7
+  weekly
+  compress
+  size=1M
+  missingok
+  delaycompress
+  copytruncate
+}
+```
+
+Then test and do the first logrotation:
+
+```
+$ logrotate -fv /etc/logrotate.d/kvmBackup
 ```
 
 Running kvmBackup

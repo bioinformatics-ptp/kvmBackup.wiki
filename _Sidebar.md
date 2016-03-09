@@ -10,9 +10,9 @@ Index
   - [Check for requirements](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Create-a-snapshot#check-for-requirements)
   - [Create a Snapshot manually](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Create-a-snapshot#create-a-snapshot-manually)
 4. [Using kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup)
-  - [Install](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#install)
-  - [Configure](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#configure)
-  - [Running kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#running-kvmBackup)
+  - [Install kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#install-kvmbackup)
+  - [Configure kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#configure-kvmbackup)
+  - [Running kvmBackup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Using-kvmBackup#running-kvmbackup)
 5. [Restoring a backup](https://github.com/bioinformatics-ptp/kvmBackup/wiki/Restoring-a-backup)
 
 
